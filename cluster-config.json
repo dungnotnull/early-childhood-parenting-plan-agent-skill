@@ -1,0 +1,181 @@
+{
+  "cluster_id": "health-wellness",
+  "cluster_name": "Health & Wellness Planning Cluster",
+  "cluster_tagline": "Evidence-based health, wellness, and development planning skills",
+  "cluster_version": "1.0.0",
+  "created": "2026-06-18",
+  "last_updated": "2026-06-18",
+  "skills": [
+    {
+      "id": 100,
+      "slug": "early-childhood-parenting-plan",
+      "name": "Early Childhood Education / Parenting Plan (per age)",
+      "status": "production",
+      "version": "1.0.0",
+      "description": "Build and score an age-appropriate early-childhood development & parenting plan.",
+      "scoring_dimensions": 8,
+      "frameworks": ["Piaget", "Erikson", "CDC", "Montessori", "Attachment Theory"],
+      "specializes": ["child development", "parenting", "early childhood education"]
+    },
+    {
+      "id": 101,
+      "slug": "nutrition-plan",
+      "name": "Nutrition Assessment & Planning",
+      "status": "planned",
+      "version": "0.0.0",
+      "description": "Evidence-based nutritional assessment and meal planning for optimal health.",
+      "scoring_dimensions": 6,
+      "frameworks": ["USDA Guidelines", "WHO Standards", "Academy of Nutrition and Dietetics"],
+      "specializes": ["nutrition", "diet planning", "meal preparation"]
+    },
+    {
+      "id": 102,
+      "slug": "fitness-plan",
+      "name": "Fitness & Physical Activity Planning",
+      "status": "planned",
+      "version": "0.0.0",
+      "description": "Personalized exercise and physical activity planning for fitness goals.",
+      "scoring_dimensions": 7,
+      "frameworks": ["ACSM Guidelines", "CDC Physical Activity", "NSCA"],
+      "specializes": ["exercise", "physical activity", "fitness training"]
+    },
+    {
+      "id": 103,
+      "slug": "mental-wellness-plan",
+      "name": "Mental Health & Wellbeing Planning",
+      "status": "planned",
+      "version": "0.0.0",
+      "description": "Evidence-based mental wellness assessment and intervention planning.",
+      "scoring_dimensions": 8,
+      "frameworks": ["CBT", "Mindfulness-Based Stress Reduction", "Positive Psychology"],
+      "specializes": ["mental health", "stress management", "emotional wellbeing"]
+    },
+    {
+      "id": 104,
+      "slug": "sleep-plan",
+      "name": "Sleep Hygiene & Optimization Planning",
+      "status": "planned",
+      "version": "0.0.0",
+      "description": "Evidence-based sleep assessment and sleep hygiene optimization.",
+      "scoring_dimensions": 6,
+      "frameworks": ["AASM Guidelines", "NSF Research", "Circadian Science"],
+      "specializes": ["sleep", "sleep hygiene", "circadian rhythms"]
+    }
+  ],
+  "shared_sub_skills": {
+    "sub-safety-screener": {
+      "source_skill": "early-childhood-parenting-plan",
+      "reused_by": ["early-childhood-parenting-plan", "mental-wellness-plan"],
+      "status": "available",
+      "customization_required": ["domain_red_flags", "domain_referrals"],
+      "path": "skills/sub-safety-screener.md"
+    },
+    "sub-profile-intake": {
+      "source_skill": "early-childhood-parenting-plan",
+      "reused_by": ["early-childhood-parenting-plan", "fitness-plan", "sleep-plan"],
+      "status": "available",
+      "customization_required": ["profile_schema"],
+      "path": "skills/sub-profile-intake.md"
+    },
+    "sub-improvement-roadmap": {
+      "source_skill": "early-childhood-parenting-plan",
+      "reused_by": ["early-childhood-parenting-plan", "nutrition-plan", "mental-wellness-plan"],
+      "status": "available",
+      "customization_required": ["roadmap_categories"],
+      "path": "skills/sub-improvement-roadmap.md"
+    }
+  },
+  "shared_patterns": {
+    "sub-framework-selector": {
+      "pattern": "cluster-wide",
+      "implementations": 5,
+      "status": "standardized"
+    },
+    "sub-scoring-engine": {
+      "pattern": "cluster-wide",
+      "implementations": 5,
+      "status": "standardized"
+    }
+  },
+  "shared_schemas": {
+    "output": {
+      "path": "docs/schemas/cluster-output-schema.json",
+      "version": "1.0.0",
+      "required_fields": [
+        "executive_summary",
+        "scorecard",
+        "detailed_findings",
+        "improvement_roadmap",
+        "metadata"
+      ]
+    },
+    "profile": {
+      "path": "docs/schemas/cluster-profile-schema.json",
+      "version": "1.0.0",
+      "required_fields": ["age", "current_state", "goals"]
+    }
+  },
+  "shared_knowledge": {
+    "evidence_hierarchy": [
+      {"tier": 1, "name": "systematic_review", "label": "Systematic Reviews and Meta-Analyses"},
+      {"tier": 2, "name": "rct", "label": "Randomized Controlled Trials"},
+      {"tier": 3, "name": "cohort_study", "label": "Cohort and Case-Control Studies"},
+      {"tier": 4, "name": "expert_consensus", "label": "Expert Consensus and Professional Guidelines"},
+      {"tier": 5, "name": "observational", "label": "Observational and Qualitative Studies"},
+      {"tier": 6, "name": "expert_opinion", "label": "Expert Opinion"}
+    ],
+    "scoring_bands": {
+      "exemplary": {"min": 90, "label": "Exceeds guidelines in multiple domains"},
+      "strong": {"min": 75, "label": "Meets guidelines with room for enhancement"},
+      "adequate": {"min": 60, "label": "Basic coverage but significant gaps"},
+      "emerging": {"min": 40, "label": "Minimal coverage, many gaps"},
+      "concerning": {"min": 0, "label": "Major deficiencies, potential harm"}
+    },
+    "effort_categories": {
+      "low": "Can be implemented in under 1 week with minimal resources",
+      "medium": "Requires 1-4 weeks and moderate resources",
+      "high": "Requires 4+ weeks or significant resources"
+    },
+    "impact_categories": {
+      "high": "Significant improvement in target dimension",
+      "medium": "Moderate improvement in target dimension",
+      "low": "Minor improvement or indirect benefit"
+    }
+  },
+  "integration_points": {
+    "profile_sharing": {
+      "status": "enabled",
+      "implementation": "json_profile_objects"
+    },
+    "roadmap_coordination": {
+      "status": "enabled",
+      "implementation": "cross_skill_references"
+    },
+    "scoring_context": {
+      "status": "enabled",
+      "implementation": "contextual_annotations"
+    }
+  },
+  "quality_standards": {
+    "all_skills_must": [
+      "Use named frameworks or peer-reviewed sources",
+      "Score 6-10 dimensions with evidence",
+      "Generate effort/impact-ranked roadmap",
+      "Implement safety gating before guidance",
+      "Support graceful degradation offline"
+    ],
+    "all_outputs_must": [
+      "Include executive summary",
+      "Provide dimension-by-dimension scorecard",
+      "Cite frameworks and evidence sources",
+      "Generate measurable roadmap items",
+      "Include metadata for traceability"
+    ]
+  },
+  "maintenance": {
+    "cluster_coordinator": "health-wellness-maintainer",
+    "review_cycle": "quarterly",
+    "update_process": "coordinated_across_skills",
+    "compatibility_requires": "schema_compliance"
+  }
+}

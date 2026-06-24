@@ -1,0 +1,199 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://cluster.health-wellness/schemas/profile-schema.json",
+  "title": "Health & Wellness Cluster Profile Schema",
+  "description": "Standardized profile schema for all health-wellness cluster skills",
+  "type": "object",
+  "required": ["profile_type", "age", "current_state", "goals"],
+  "properties": {
+    "profile_type": {
+      "type": "string",
+      "description": "Type of profile (skill-specific)",
+      "enum": ["early-childhood", "nutrition", "fitness", "mental-wellness", "sleep"]
+    },
+    "age": {
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "Age in years and months",
+          "required": ["years"],
+          "properties": {
+            "years": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "months": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 11
+            }
+          }
+        },
+        {
+          "type": "integer",
+          "description": "Age in years for adults",
+          "minimum": 18
+        }
+      ]
+    },
+    "current_state": {
+      "type": "object",
+      "description": "Current state related to skill domain",
+      "required": ["baseline_description"],
+      "properties": {
+        "baseline_description": {
+          "type": "string",
+          "minLength": 50,
+          "description": "Detailed description of current state"
+        },
+        "current_activities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of current activities/behaviors"
+        },
+        "current_routines": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "frequency": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "known_issues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Known issues or concerns"
+        }
+      }
+    },
+    "goals": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["description", "priority"],
+        "properties": {
+          "description": {
+            "type": "string",
+            "minLength": 10
+          },
+          "priority": {
+            "type": "string",
+            "enum": ["high", "medium", "low"]
+          },
+          "timeframe": {
+            "type": "string",
+            "description": "Target timeframe for goal"
+          }
+        }
+      }
+    },
+    "concerns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["low", "medium", "high"]
+          },
+          "duration": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "time": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Time constraints"
+        },
+        "budget": {
+          "type": "string",
+          "description": "Budget constraints"
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Available resources"
+        },
+        "access": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Access limitations (location, transportation, etc.)"
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "environment": {
+          "type": "string",
+          "description": "Environmental context"
+        },
+        "support_system": {
+          "type": "string",
+          "description": "Description of support system"
+        },
+        "relevant_history": {
+          "type": "string",
+          "description": "Relevant past history"
+        }
+      }
+    },
+    "temperament": {
+      "type": "object",
+      "description": "Temperament or personality factors (especially for child profiles)",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "traits": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Explicit list of unknown or missing information"
+    },
+    "disclaimers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Any disclaimers or limitations noted during intake"
+    }
+  }
+}

@@ -1,0 +1,315 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://cluster.health-wellness/schemas/output-schema.json",
+  "title": "Health & Wellness Cluster Output Schema",
+  "description": "Standardized output schema for all health-wellness cluster skills",
+  "type": "object",
+  "required": ["executive_summary", "scorecard", "detailed_findings", "improvement_roadmap", "metadata"],
+  "properties": {
+    "executive_summary": {
+      "type": "object",
+      "description": "High-level summary of assessment results",
+      "required": ["overall_score", "score_band", "top_findings"],
+      "properties": {
+        "overall_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Weighted overall score across all dimensions"
+        },
+        "score_band": {
+          "type": "string",
+          "enum": ["Exemplary", "Strong", "Adequate", "Emerging", "Concerning"],
+          "description": "Score band based on overall_score"
+        },
+        "top_findings": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 5,
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "description": "3-5 highest-impact findings from assessment"
+        }
+      }
+    },
+    "scorecard": {
+      "type": "object",
+      "description": "Detailed scoring breakdown by dimension",
+      "required": ["dimensions", "weighted_total", "strengths_count", "weaknesses_count"],
+      "properties": {
+        "dimensions": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "required": ["name", "score", "evidence"],
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Dimension name"
+              },
+              "score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100,
+                "description": "Dimension score 0-100"
+              },
+              "evidence": {
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 500,
+                "description": "Evidence supporting the score"
+              },
+              "strength": {
+                "type": "boolean",
+                "description": "Whether this is a strength (true) or weakness (false)"
+              }
+            }
+          }
+        },
+        "weighted_total": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Weighted average across all dimensions"
+        },
+        "strengths_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of dimensions scored as strengths"
+        },
+        "weaknesses_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of dimensions scored as weaknesses"
+        }
+      }
+    },
+    "detailed_findings": {
+      "type": "object",
+      "description": "Detailed analysis with framework citations",
+      "required": ["frameworks_cited", "strengths", "weaknesses"],
+      "properties": {
+        "frameworks_cited": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name", "source", "application"],
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Framework name"
+              },
+              "source": {
+                "type": "string",
+                "description": "Citation source for framework"
+              },
+              "application": {
+                "type": "string",
+                "description": "How framework was applied in assessment"
+              }
+            }
+          }
+        },
+        "strengths": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["dimension", "description", "evidence"],
+            "properties": {
+              "dimension": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "evidence": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "weaknesses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["dimension", "description", "evidence", "priority"],
+            "properties": {
+              "dimension": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "evidence": {
+                "type": "string"
+              },
+              "priority": {
+                "type": "string",
+                "enum": ["high", "medium", "low"]
+              }
+            }
+          }
+        }
+      }
+    },
+    "improvement_roadmap": {
+      "type": "object",
+      "description": "Prioritized, actionable improvement recommendations",
+      "required": ["quick_wins", "major_projects", "long_term"],
+      "properties": {
+        "quick_wins": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["title", "effort", "impact", "timeframe", "success_metric", "description"],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "effort": {
+                "type": "string",
+                "enum": ["low", "medium", "high"]
+              },
+              "impact": {
+                "type": "string",
+                "enum": ["low", "medium", "high", "very high"]
+              },
+              "timeframe": {
+                "type": "string"
+              },
+              "success_metric": {
+                "type": "string",
+                "description": "Measurable criterion for success"
+              },
+              "description": {
+                "type": "string"
+              },
+              "related_skills": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "major_projects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["title", "effort", "impact", "timeframe", "success_metric", "description"],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "effort": {
+                "type": "string",
+                "enum": ["medium", "high"]
+              },
+              "impact": {
+                "type": "string",
+                "enum": ["medium", "high", "very high"]
+              },
+              "timeframe": {
+                "type": "string"
+              },
+              "success_metric": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "long_term": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["title", "effort", "impact", "timeframe", "success_metric", "description"],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "effort": {
+                "type": "string",
+                "enum": ["medium", "high"]
+              },
+              "impact": {
+                "type": "string",
+                "enum": ["high", "very high"]
+              },
+              "timeframe": {
+                "type": "string"
+              },
+              "success_metric": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Traceability and version information",
+      "required": ["skill_id", "skill_slug", "version", "timestamp", "frameworks_used", "dimensions_scored", "quality_gates_passed", "safety_screen_passed"],
+      "properties": {
+        "skill_id": {
+          "type": "integer",
+          "description": "Unique skill identifier"
+        },
+        "skill_slug": {
+          "type": "string",
+          "description": "Skill slug for reference"
+        },
+        "version": {
+          "type": "string",
+          "description": "Skill version"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO 8601 timestamp of assessment"
+        },
+        "frameworks_used": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of frameworks applied"
+        },
+        "dimensions_scored": {
+          "type": "integer",
+          "minimum": 6,
+          "maximum": 10,
+          "description": "Number of dimensions scored"
+        },
+        "quality_gates_passed": {
+          "type": "boolean",
+          "description": "Whether all quality gates passed"
+        },
+        "safety_screen_passed": {
+          "type": "boolean",
+          "description": "Whether safety screen passed"
+        },
+        "offline_mode": {
+          "type": "boolean",
+          "description": "Whether assessment was run in offline degraded mode"
+        },
+        "confidence_adjusted": {
+          "type": "boolean",
+          "description": "Whether confidence was adjusted due to limitations"
+        }
+      }
+    }
+  }
+}
